@@ -1,0 +1,23 @@
+# Arquivos compilados pelo Maven / Java
+target/
+*.class
+*.jar
+*.war
+
+# Configurações locais de IDEs (VS Code, IntelliJ, Eclipse)
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Credenciais, chaves SSH da AWS e arquivos de configuração local
+config.properties
+.env
+*.pem
+*.ppk
+
+# Arquivos temporários do Windows/macOS
+Thumbs.db
+.DS_Store
