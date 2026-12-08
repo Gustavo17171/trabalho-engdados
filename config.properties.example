@@ -1,5 +1,9 @@
-pg.url=jdbc:postgresql://localhost:5432/universidade?currentSchema=universidade
-pg.user=postgres
-pg.password=sua_senha_aqui
-mongo.uri=mongodb://localhost:27017
-mongo.db=universidade_nosql
+# PostgreSQL (AWS RDS)
+pg.url=jdbc:postgresql://SEU_HOST_RDS:5432/universidade?sslmode=require
+pg.user=universidade
+pg.password=Andre0812&
+
+# MongoDB Community (AWS EC2 via túnel SSH)
+# EC2: 3.80.43.96. O cliente usa a porta local 27018.
+mongo.uri=mongodb://engdados_app:admin0812&@127.0.0.1:27018/?authSource=admin&directConnection=true&retryWrites=false
+mongo.db=universidade_nosql_v2
