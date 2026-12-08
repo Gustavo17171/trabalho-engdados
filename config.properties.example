@@ -3,7 +3,7 @@ pg.url=jdbc:postgresql://SEU_HOST_RDS:5432/universidade?sslmode=require
 pg.user=universidade
 pg.password=SUA_SENHA_POSTGRES
 
-# MongoDB Atlas (AWS)
-# Use o hostname SRV do cluster. Autorize o IP público do cliente na lista de acesso do Atlas.
-mongo.uri=mongodb+srv://SEU_USUARIO_MONGO:SUA_SENHA_MONGO@SEU_HOST_SRV_ATLAS/?retryWrites=true&w=majority
+# MongoDB Community (AWS EC2 via túnel SSH)
+# EC2: 3.80.43.96. O cliente usa a porta local 27018.
+mongo.uri=mongodb://engdados_app:SENHA_MONGO_CODIFICADA@127.0.0.1:27018/?authSource=admin&directConnection=true&retryWrites=false
 mongo.db=universidade_nosql_v2

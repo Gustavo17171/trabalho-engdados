@@ -78,7 +78,7 @@ Exemplo das chaves esperadas em `config.properties`:
 pg.url=jdbc:postgresql://SEU_HOST:5432/universidade?currentSchema=universidade
 pg.user=postgres
 pg.password=sua_senha_rds
-mongo.uri=mongodb+srv://<usuario>:<senha>@<host-srv-atlas>/
+mongo.uri=mongodb://engdados_app:SENHA_MONGO_CODIFICADA@127.0.0.1:27018/?authSource=admin&directConnection=true&retryWrites=false
 mongo.db=universidade_nosql_v2
 ```
 
@@ -108,12 +108,33 @@ Pelo menu interativo é possível:
 
 ## Execução da Parte 2
 
-Na raiz do projeto, execute `mvn compile` e
-`sh tools/java-parte2.sh br.ufs.engdados.App`. A opção 5 abre o CRUD MongoDB.
-Configure as credenciais apenas na sua cópia de `config.properties`.
-A origem para o ETL é o banco `universidade_nosql_v2`.
+O MongoDB Community roda na EC2 `3.80.43.96`, no replica set de nó único
+`engdados_rs`. A aplicação acessa o banco pela porta local `27018`, que o
+SSH encaminha para a porta `27017` da EC2.
 
-O vídeo será compartilhado pelo Google Drive.
+Em um terminal, abra o túnel com sua chave SSH autorizada e mantenha a sessão
+aberta enquanto usar a aplicação:
+
+```sh
+ssh -NT -o ExitOnForwardFailure=yes -i ~/.ssh/SUA_CHAVE.pem \
+  -L 127.0.0.1:27018:127.0.0.1:27017 ubuntu@3.80.43.96
+```
+
+Use o usuário `engdados_app`, o banco `universidade_nosql_v2` e o banco de
+autenticação `admin`. Substitua `SENHA_MONGO_CODIFICADA` no
+`config.properties` local pela sua senha com os caracteres reservados
+codificados para URI. A senha e a chave SSH ficam fora do repositório.
+
+Com o túnel ativo, compile e abra a aplicação na raiz do projeto:
+
+```sh
+mvn compile
+sh tools/java-parte2.sh br.ufs.engdados.App
+```
+
+A opção **5** abre o CRUD da Parte 2. No Compass, aponte para
+`127.0.0.1:27018`, habilite conexão direta e informe a senha no campo de
+autenticação. O vídeo será compartilhado pelo Google Drive.
 
 ## Preparação do Data Warehouse (Parte 3)
 
