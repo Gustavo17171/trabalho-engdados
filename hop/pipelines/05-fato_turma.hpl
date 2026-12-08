@@ -1,0 +1,406 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <name>05-fato_turma</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>Carga PostgreSQL no schema dw.</description>
+    <extended_description />
+    <pipeline_version />
+    <pipeline_type>Normal</pipeline_type>
+    <parameters>
+    </parameters>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/10/04 09:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/10/04 09:00:00.000</modified_date>
+  </info>
+  <order>
+    <hop>
+      <from>CSV fato_entrada</from>
+      <to>Buscar dim_departamento</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Buscar dim_departamento</from>
+      <to>Buscar dim_semestre</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Buscar dim_semestre</from>
+      <to>Buscar dim_professor</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Buscar dim_professor</from>
+      <to>Buscar dim_disciplina</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Buscar dim_disciplina</from>
+      <to>Inserir dw.fato_turma</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform_error_handling>
+  </transform_error_handling>
+  <attributes />
+  <transform>
+    <name>Verificar fato vazia</name>
+    <type>ExecSql</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>DW_Postgres_RDS</connection>
+    <execute_each_row>N</execute_each_row>
+    <single_statement>Y</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>DO $check$ BEGIN
+IF EXISTS (SELECT 1 FROM dw.fato_turma) THEN
+  RAISE EXCEPTION 'Carga inicial cancelada: dw.fato_turma já contém registros.';
+END IF;
+END $check$;</sql>
+    <set_params>N</set_params>
+    <insert_field>inserted</insert_field>
+    <update_field>updated</update_field>
+    <delete_field>deleted</delete_field>
+    <read_field>read</read_field>
+    <arguments>
+    </arguments>
+    <attributes />
+    <GUI>
+      <xloc>60</xloc>
+      <yloc>28</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>CSV fato_entrada</name>
+    <type>CSVInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <filename>${PROJECT_HOME}/../csv-ufs/dw-fato_entrada.csv</filename>
+    <filename_field />
+    <rownum_field />
+    <include_filename>N</include_filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>Y</newline_possible>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>nk_turma</name>
+        <type>String</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>arquivo</name>
+        <type>String</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>linha</name>
+        <type>Integer</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>codigo</name>
+        <type>String</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>codigo_turma</name>
+        <type>String</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>ano</name>
+        <type>Integer</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>periodo</name>
+        <type>Integer</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>nk_professor</name>
+        <type>String</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>departamento</name>
+        <type>String</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>qtd_matriculados</name>
+        <type>Integer</type>
+        <decimal>.</decimal>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>60</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Buscar dim_departamento</name>
+    <type>DBLookup</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
+    <connection>DW_Postgres_RDS</connection>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_departamento</table>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <fail_on_multiple>Y</fail_on_multiple>
+      <key>
+        <condition>=</condition>
+        <name>departamento</name>
+        <field>codigo</field>
+      </key>
+      <value>
+        <name>sk_departamento</name>
+        <rename>sk_departamento</rename>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+    </lookup>
+    <attributes />
+    <GUI>
+      <xloc>245</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Buscar dim_semestre</name>
+    <type>DBLookup</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
+    <connection>DW_Postgres_RDS</connection>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_semestre</table>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <fail_on_multiple>Y</fail_on_multiple>
+      <key>
+        <condition>=</condition>
+        <name>ano</name>
+        <field>ano</field>
+      </key>
+      <key>
+        <condition>=</condition>
+        <name>periodo</name>
+        <field>periodo</field>
+      </key>
+      <value>
+        <name>sk_semestre</name>
+        <rename>sk_semestre</rename>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+    </lookup>
+    <attributes />
+    <GUI>
+      <xloc>420</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Buscar dim_professor</name>
+    <type>DBLookup</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
+    <connection>DW_Postgres_RDS</connection>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_professor</table>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <fail_on_multiple>Y</fail_on_multiple>
+      <key>
+        <condition>=</condition>
+        <name>nk_professor</name>
+        <field>nk_professor</field>
+      </key>
+      <value>
+        <name>sk_professor</name>
+        <rename>sk_professor</rename>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+    </lookup>
+    <attributes />
+    <GUI>
+      <xloc>595</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Buscar dim_disciplina</name>
+    <type>DBLookup</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
+    <connection>DW_Postgres_RDS</connection>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>dw</schema>
+      <table>dim_disciplina</table>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <fail_on_multiple>Y</fail_on_multiple>
+      <key>
+        <condition>=</condition>
+        <name>codigo</name>
+        <field>codigo</field>
+      </key>
+      <value>
+        <name>sk_disciplina</name>
+        <rename>sk_disciplina</rename>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+    </lookup>
+    <attributes />
+    <GUI>
+      <xloc>770</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Inserir dw.fato_turma</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <commit>250000</commit>
+    <connection>DW_Postgres_RDS</connection>
+    <fields>
+      <field>
+        <column_name>sk_professor</column_name>
+        <stream_name>sk_professor</stream_name>
+      </field>
+      <field>
+        <column_name>sk_disciplina</column_name>
+        <stream_name>sk_disciplina</stream_name>
+      </field>
+      <field>
+        <column_name>sk_departamento</column_name>
+        <stream_name>sk_departamento</stream_name>
+      </field>
+      <field>
+        <column_name>sk_semestre</column_name>
+        <stream_name>sk_semestre</stream_name>
+      </field>
+      <field>
+        <column_name>qtd_matriculados</column_name>
+        <stream_name>qtd_matriculados</stream_name>
+      </field>
+    </fields>
+    <ignore_errors>N</ignore_errors>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <return_keys>N</return_keys>
+    <specify_fields>Y</specify_fields>
+    <table>fato_turma</table>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_in_table>Y</tablename_in_table>
+    <truncate>N</truncate>
+    <use_batch>Y</use_batch>
+    <attributes />
+    <GUI>
+      <xloc>950</xloc>
+      <yloc>128</yloc>
+    </GUI>
+    <schema>dw</schema>
+  </transform>
+</pipeline>

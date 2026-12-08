@@ -1,0 +1,19 @@
+{
+  "name": "DW_Postgres_RDS",
+  "rdbms": {
+    "POSTGRESQL": {
+      "pluginId": "POSTGRESQL",
+      "pluginName": "PostgreSQL",
+      "accessType": 0,
+      "hostname": "database-1.clo4urudxt7e.us-east-1.rds.amazonaws.com",
+      "port": "5432",
+      "databaseName": "postgres",
+      "manualUrl": "jdbc:postgresql://database-1.clo4urudxt7e.us-east-1.rds.amazonaws.com:5432/postgres?sslmode=require",
+      "username": "${PG_USER}",
+      "password": "${PG_PASSWORD}",
+      "attributes": {
+        "PREFERRED_SCHEMA_NAME": "dw"
+      }
+    }
+  }
+}
