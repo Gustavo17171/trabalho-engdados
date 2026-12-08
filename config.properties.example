@@ -1,8 +1,9 @@
 # PostgreSQL (AWS RDS)
-pg.url=jdbc:postgresql://<host-rds>:5432/universidade?sslmode=require
-pg.user=<usuario_postgres>
-pg.password=<senha_postgres>
+pg.url=jdbc:postgresql://SEU_HOST_RDS:5432/universidade?sslmode=require
+pg.user=universidade
+pg.password=SUA_SENHA_POSTGRES
 
-# MongoDB (AWS EC2)
-mongo.uri=mongodb+srv://<usuario_mongo>:<senha_mongo>@<host-srv-atlas>/?retryWrites=true&w=majority
+# MongoDB Atlas (AWS)
+# Use o hostname SRV do cluster. Autorize o IP público do cliente na lista de acesso do Atlas.
+mongo.uri=mongodb+srv://SEU_USUARIO_MONGO:SUA_SENHA_MONGO@SEU_HOST_SRV_ATLAS/?retryWrites=true&w=majority
 mongo.db=universidade_nosql_v2
