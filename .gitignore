@@ -1,0 +1,60 @@
+# =============================================================================
+# .gitignore - Trabalho Prático de Engenharia de Dados (UFS)
+# =============================================================================
+
+# Variáveis de ambiente e credenciais sensíveis (AWS / Bancos de Dados)
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+*.key
+credentials.json
+
+# Ambientes virtuais Python e cache
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Arquivos CSV pesados baixados localmente (manter apenas os READMEs na pasta)
+parte3-etl-hop/csv-ufs/*.csv
+parte3-etl-hop/csv-ufs/*.zip
+
+# Arquivos temporários e de sistema operacional
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+*.tmp
+*.bak
+*.log
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.iml
+
+# Cache e metadados locais do Apache Hop (exceto pipelines .hpl e workflows .hwf)
+parte3-etl-hop/pipelines/audit/
+parte3-etl-hop/pipelines/.hop/
+
+# Java / Maven e configuração local
+target/
+*.class
+*.jar
+config.properties

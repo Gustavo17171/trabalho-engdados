@@ -1,0 +1,5 @@
+pg.url=jdbc:postgresql://localhost:5432/universidade?currentSchema=universidade
+pg.user=postgres
+pg.password=sua_senha_aqui
+mongo.uri=mongodb://localhost:27017
+mongo.db=universidade_nosql
