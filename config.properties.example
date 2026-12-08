@@ -1,5 +1,8 @@
-pg.url=jdbc:postgresql://localhost:5432/universidade?currentSchema=universidade
-pg.user=postgres
-pg.password=sua_senha_aqui
-mongo.uri=mongodb://localhost:27017
-mongo.db=universidade_nosql
+# PostgreSQL (AWS RDS)
+pg.url=jdbc:postgresql://<host-rds>:5432/universidade?sslmode=require
+pg.user=<usuario_postgres>
+pg.password=<senha_postgres>
+
+# MongoDB (AWS EC2)
+mongo.uri=mongodb+srv://<usuario_mongo>:<senha_mongo>@<host-srv-atlas>/?retryWrites=true&w=majority
+mongo.db=universidade_nosql_v2

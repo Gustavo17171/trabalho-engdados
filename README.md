@@ -24,9 +24,6 @@ Trabalho Eng Dados/
 ├── config.properties.example                # Modelo de configuração (PostgreSQL e MongoDB)
 ├── .gitignore
 ├── README.md
-├── docs/
-│   ├── relatorio-final.md                   # Relatório técnico consolidado e espaços para prints
-│   └── prints/                              # Capturas de tela das execuções (Partes 1, 2 e 3)
 ├── hop/
 │   ├── csv-ufs/                             # CSVs de dados.ufs.br (2020-2026)
 │   └── pipelines/                           # Pipelines (.hpl) e workflow (.hwf) do Apache Hop
@@ -81,8 +78,8 @@ Exemplo das chaves esperadas em `config.properties`:
 pg.url=jdbc:postgresql://SEU_HOST:5432/universidade?currentSchema=universidade
 pg.user=postgres
 pg.password=sua_senha_rds
-mongo.uri=mongodb+srv://usuario:senha@seu-cluster.mongodb.net/?retryWrites=true&w=majority
-mongo.db=universidade_nosql
+mongo.uri=mongodb+srv://<usuario>:<senha>@<host-srv-atlas>/
+mongo.db=universidade_nosql_v2
 ```
 
 ---
@@ -108,6 +105,15 @@ Pelo menu interativo é possível:
 - Acessar os submenus interativos para inserir, listar, atualizar e remover registros manualmente em cada entidade.
 
 ---
+
+## Execução da Parte 2
+
+Na raiz do projeto, execute `mvn compile` e
+`sh tools/java-parte2.sh br.ufs.engdados.App`. A opção 5 abre o CRUD MongoDB.
+Configure as credenciais apenas na sua cópia de `config.properties`.
+A origem para o ETL é o banco `universidade_nosql_v2`.
+
+O vídeo será compartilhado pelo Google Drive.
 
 ## Preparação do Data Warehouse (Parte 3)
 

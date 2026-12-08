@@ -58,3 +58,8 @@ target/
 *.class
 *.jar
 config.properties
+
+# Evidências locais e materiais internos da Parte 2
+output/video/
+*.backup
+/docs/
