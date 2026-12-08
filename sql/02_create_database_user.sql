@@ -8,7 +8,7 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'etl_hop_user') THEN
         CREATE ROLE etl_hop_user
             WITH LOGIN
-            PASSWORD 'TroqueEstaSenhaForte123!'
+            PASSWORD 'professor'
             NOSUPERUSER
             NOCREATEDB
             NOCREATEROLE;
