@@ -75,10 +75,14 @@ Copy-Item config.properties.example config.properties
 
 Exemplo das chaves esperadas em `config.properties`:
 ```properties
-pg.url=jdbc:postgresql://SEU_HOST:5432/universidade?currentSchema=universidade
-pg.user=postgres
-pg.password=sua_senha_rds
-mongo.uri=mongodb://engdados_app:SENHA_MONGO_CODIFICADA@127.0.0.1:27018/?authSource=admin&directConnection=true&retryWrites=false
+# PostgreSQL (AWS RDS)
+pg.url=jdbc:postgresql://database-1.clo4urudxt7e.us-east-1.rds.amazonaws.com:5432/postgres?sslmode=require
+pg.user=professor
+pg.password=professor
+
+# MongoDB Community (AWS EC2 via túnel SSH)
+# EC2: 3.80.43.96. O cliente usa a porta local 27018.
+mongo.uri=mongodb://engdados_app:admin0812&@127.0.0.1:27018/?authSource=admin&directConnection=true&retryWrites=false
 mongo.db=universidade_nosql_v2
 ```
 
